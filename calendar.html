@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="snow.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="watch.html">What to Watch</a>
+      <a href="game.html">Game</a>
+    </nav>
+    <div class="container">
+            <h1>Advent Calendar</h1>
+            <p class="lead">Open a new door every day in December.</p>
+            <div class="doors" id="doors"></div>
+            <p id="msg">Click a door 👆</p>
+        </div>
+          <script>
+              const days = [
+                { icon: '⭐', text: 'Make yourself some hot cocoa with marshmallows' },
+                { icon: '🎵', text: 'Put on a winter playlist' },
+                { icon: '✉️', text: 'Write a lovely message to a friend' },
+                {
+                    icon: '🕯️',
+                    text: 'Create a cozy atmosphere with a candle or fairy lights',
+                },
+                {
+                    icon: '🎬',
+                    text: 'Watch a movie from the “What to Watch” page',
+                },
+                { icon: '❄️', text: 'Draw your own snowflake' },
+                { icon: '🍪', text: 'Bake cookies or buy yourself a treat' },
+                { icon: '📸', text: 'Take a winter photo' },
+                { icon: '🎨', text: 'Draw a Christmas card' },
+                { icon: '🧦', text: 'Put on your warmest socks' },
+                { icon: '📖', text: 'Read something warm and cozy' },
+                { icon: '🎁', text: 'Think of a gift for Mom' },
+                { icon: '🎄', text: 'Decorate the Christmas tree or your room' },
+                { icon: '💌', text: 'Thank someone for a little thing' },
+                { icon: '🕹️', text: 'Play the game on your website' },
+                { icon: '🍊', text: "Eat a tangerine" },
+                { icon: '🌙', text: 'Look at the winter sky' },
+                { icon: '🎤', text: 'Sing your favorite song' },
+                { icon: '🧣', text: 'Take a walk through the winter city' },
+                { icon: '📞', text: 'Call someone who lives far away' },
+                { icon: '🎀', text: 'Wrap a present' },
+                { icon: '🔔', text: 'Listen to Christmas bells' },
+                { icon: '🌟', text: 'Remember the best moments of this year' },
+                { icon: '🎅', text: 'Christmas is tomorrow!' },
+            ];
+            const box = document.querySelector('#doors');
+            const msg = document.querySelector('#msg');
+             for(let i = 0; i < days.length; i++) {
+              box.innerHTML += `<button class="door" >${i + 1}</button>`;
+             }
+                // whether the door can be opened today
+            function canOpen(day) {
+                const now = new Date();
+                return now.getMonth() === 11 && now.getDate() >= day; // 11 = December
+            }
+            const doors = document.querySelectorAll('.door');
+              for(let i = 0; i < doors.length; i++) {
+                doors[i].addEventListener('click', () => {
+                  let day = i + 1;
+                  if(!canOpen(day)) {
+                    msg.textContent = `You need to wait until December ${day}`;
+                    return;
+                  }
+                 doors[i].classList.add('opened');
+                    doors[i].textContent = days[i].icon;
+                  msg.textContent = `${days[i].icon} ${days[i].text}`;
+                });
+              }
+          </script> 
+  </body>
+</html>

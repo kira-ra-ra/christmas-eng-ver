@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="snow.css" />
+    <script src="https://cdn.jsdelivr.net/npm/kaplay@3001.0.19/dist/kaplay.js"></script>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="watch.html">What to Watch</a>
+      <a href="game.html">Game</a>
+    </nav>
+    <div class="container">
+      <h1>Game</h1>
+      <p>Press R to restart</p>
+
+      <div id="game"></div>
+    </div>
+  </body>
+  <script>
+    kaplay({
+      background: [15, 27, 61],
+      width: 700,
+      height: 550,
+      root: document.querySelector("#game"),
+    });
+    loadSprite("hero", "dog.png");
+    loadSprite("gift", "подарунок.png");
+    loadSprite("grinch", "грінч.png");
+    let score = 0;
+    let level = 1;
+    let gameWon = false;
+    // --- hero ---
+    const hero = add([
+      sprite("hero", { width: 60, height: 60 }),
+      pos(width() / 2, height() / 2),
+      area(),
+      "hero",
+    ]);
+    const speed = 300;
+    onKeyDown("r", () => {
+      score = 0;
+      level = 1;
+      gameWon = false;
+      scoreLabel.text = "Score: 0";
+      setBackground(15, 27, 61);
+      destroyAll("grinch");
+      spawnGrinch(150);
+      spawnGift();
+    });
+    onKeyDown("left", () => hero.move(-speed, 0));
+    onKeyDown("right", () => hero.move(speed, 0));
+    onKeyDown("up", () => hero.move(0, -speed));
+    onKeyDown("down", () => hero.move(0, speed));
+    hero.onUpdate(() => {
+      hero.pos.x = Math.max(0, Math.min(width() - hero.width, hero.pos.x));
+      hero.pos.y = Math.max(0, Math.min(height() - hero.height, hero.pos.y));
+    });
+    // --- score and messages ---
+    const scoreLabel = add([text("Score: 0", { size: 20 }), pos(16, 12)]);
+    function showBanner(message) {
+      add([
+        text(message, { size: 28 }),
+        pos(width() / 2, height() / 2),
+        anchor("center"),
+        lifespan(1, { fade: 0.6 }),
+        opacity(0.8),
+      ]);
+    }
+    // --- подарунок ---
+    function spawnGift() {
+      destroyAll("gift"); // only one gift at a time
+      add([
+        sprite("gift", { width: 30, height: 30 }),
+
+        pos(rand(10, width() - 40), rand(10, height() - 40)),
+        area(),
+        "gift",
+      ]);
+    }
+    // --- Grinch ---
+    function spawnGrinch(y) {
+      const grinch = add([
+        sprite("grinch", { width: 40, height: 40 }),
+        pos(rand(0, width() - 40), y),
+        area(),
+        "grinch",
+        { dir: 1 },
+      ]);
+      grinch.onUpdate(() => {
+        grinch.move(grinch.dir * 200, 0);
+        if (grinch.pos.x <= 0 || grinch.pos.x >= width() - 40) {
+          grinch.dir *= -1;
+        }
+      });
+    }
+    // --- collisions ---
+    onCollide("hero", "gift", (h, gift) => {
+      destroy(gift);
+      score++;
+      scoreLabel.text = "Score: " + score;
+      if (score === 5) {
+        level = 2;
+        setBackground(59, 7, 7);
+        showBanner("Level 2!");
+        shake(12);
+        spawnGrinch(400); // second Grinch
+        spawnGift();
+      } else if (score === 10) {
+        gameWon = true;
+        destroyAll("grinch");
+           loop(0.6, fireworks, 10);
+        add([
+          text("You won!", { size: 36 }),
+          pos(width() / 2, height() / 2),
+          anchor("center"),
+        ]);
+        shake(20);
+      } else {
+        spawnGift();
+      }
+    });
+    onCollide("hero", "grinch", () => {
+      if (gameWon) return;
+      score = 0;
+      level = 1;
+      scoreLabel.text = "Score: 0";
+      setBackground(15, 27, 61);
+      destroyAll("grinch");
+      spawnGrinch(150);
+      spawnGift();
+    });
+    function fireworks() {
+      burst(60, rand(80, 220));
+      burst(width() - 60, rand(80, 220));
+    }
+    function burst(x, y) {
+      for (let i = 0; i < 20; i++) {
+        const dx = rand(-1, 1);
+        const dy = rand(-1, 1);
+        const spark = add([
+          circle(3),
+          pos(x, y),
+          color(rand(150, 255), rand(150, 255), rand(100, 255)),
+          opacity(1),
+          lifespan(1, { fade: 0.5 }),
+        ]);
+        spark.onUpdate(() => spark.move(dx * 120, dy * 120));
+      }
+    }
+    // --- start ---
+    spawnGrinch(150);
+    spawnGift();
+  </script>
+</html>

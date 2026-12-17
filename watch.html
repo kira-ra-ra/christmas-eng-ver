@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What to Watch Before Christmas</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="snow.css" />
+  </head>
+
+  <body>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="watch.html">What to Watch</a>
+      <a href="game.html">Game</a>
+    </nav>
+
+    <div class="container">
+      <h1>What to Watch and Listen to Before Christmas</h1>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Search by title or artist..."
+        aria-label="Search"
+      />
+
+      <div class="filters">
+        <button class="btn active" data-type="all">All</button>
+
+        <button class="btn" data-type="movie">Movies</button>
+
+        <button class="btn" data-type="animated movie">Animated Movies</button>
+
+        <button class="btn" data-type="music">Music 🎵</button>
+      </div>
+
+      <div class="cards" id="list"></div>
+    </div>
+
+    <script src="watch.js"></script>
+  </body>
+</html>
