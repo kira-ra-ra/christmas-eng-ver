@@ -15,8 +15,8 @@
 - CSS
 - JavaScript
 
-## 🌐 GitHub
-https://github.com/kira-ra-ra/christmas-eng-ver
+## 🌐 public GitHub
+https://kira-ra-ra.github.io/christmas-eng-ver/
 
 ## 👩‍💻 Автор
 Kira ❤️
